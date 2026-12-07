@@ -79,11 +79,7 @@ function activate_address_autocomplete() {
     },
     onSetCounty: function(c2a, elements, county) {
       if (elements.county) {
-        if (c2a.activeCountry === 'gbr' && !c2a_config.autocomplete.advanced.fill_uk_counties) {
-            c2a.setCounty(elements.county, { code: '', name: '', preferred: '' });
-        } else {
-            c2a.setCounty(elements.county, county);
-        }
+        c2a.setCounty(elements.county, county_value_or_empty(c2a, c2a_config, county));
       }
     },
     transliterate: c2a_config.autocomplete.advanced.transliterate,

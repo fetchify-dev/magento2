@@ -1,0 +1,11 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ * @var \Fetchify\Fetchify\ViewModel\StateRequired $viewModel
+ */
+$viewModel = $block->getData('view_model');
+
+$script = 'window.fetchify_exposed_magento_config = Object.assign(window.fetchify_exposed_magento_config || {}, ' . $viewModel->getConfigJson() . ');';
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $script, false) ?>

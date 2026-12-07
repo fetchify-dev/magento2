@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
 	<system>
-		<tab id="fetchify_setup" translate="label" sortOrder="900">
+		<tab id="fetchify_setup" translate="label" sortOrder="900" class="fetchify-config-tab">
 			<label>Fetchify</label>
 		</tab>
 		<section id="fetchify_main" translate="label" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
@@ -13,7 +13,7 @@
 				<field id="enable_extension" translate="label" type="select" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
 					<label>Enable Extension</label>
 					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-					<comment>Fetchify Version: 2.10.1</comment>
+					<comment>Fetchify Version: 2.11.0</comment>
 				</field>
 				<field id="accesstoken" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
 					<label>Access Token</label>
@@ -116,9 +116,9 @@
 					<label>Enable debug tools</label>
 					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
 				</field>
-				<field id="fill_uk_counties" type="select" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1">
-					<label>Fill UK counties</label>
-					<comment>County data is not required for UK addressing. Enable county data if you need it for legacy software requirements. This setting does not affect non-UK addresses.</comment>
+				<field id="fill_optional_counties" type="select" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Fill optional counties</label>
+					<comment>State/Province/County data is not required for every country. Enable to fill the data even when it is optional. The list of countries that require the data can be controlled using the Magento "State is Required for" config option.</comment>
 					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
 				</field>
 				<field id="exclude_zip_plus_four" type="select" sortOrder="8" showInDefault="1" showInWebsite="1" showInStore="1">

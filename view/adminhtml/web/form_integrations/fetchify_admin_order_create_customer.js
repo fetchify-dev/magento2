@@ -147,13 +147,9 @@ function cc_init() {
 			accessToken: c2a_config.main.key,
 			onSetCounty: function(c2a, elements, county) {
 				setTimeout(function() {
-					if (c2a.activeCountry === 'gbr' && !c2a_config.autocomplete.advanced.fill_uk_counties) {
-						c2a.setCounty(elements.county.list, { code: '', name: '', preferred: '' });
-						c2a.setCounty(elements.county.input, { code: '', name: '', preferred: '' });
-					} else {
-						c2a.setCounty(elements.county.list, county);
-						c2a.setCounty(elements.county.input, county);
-					}
+					county = county_value_or_empty(c2a, c2a_config, county);
+					c2a.setCounty(elements.county.list, county);
+					c2a.setCounty(elements.county.input, county);
 
 					if (elements.county.input) elements.county.input.dispatchEvent(new Event('change'));
 

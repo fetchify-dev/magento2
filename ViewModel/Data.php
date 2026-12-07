@@ -154,7 +154,7 @@ class Data implements \Magento\Framework\View\Element\Block\ArgumentInterface
 
         $cfg['autocomplete']['advanced'] = [
             'debug' => $this->getCfg('fetchify_global', 'advanced/debug') === '1',
-            'fill_uk_counties' => $this->getCfg('fetchify_global', 'advanced/fill_uk_counties') === '1',
+            'fill_optional_counties' => $this->getCfg('fetchify_global', 'advanced/fill_optional_counties') === '1',
             'lock_country_to_dropdown' => $this->getCfg('fetchify_global', 'advanced/lock_country_to_dropdown') === '1',
             'hide_fields' => $this->getCfg('fetchify_global', 'advanced/hide_fields') === '1',
             'search_elem_id' => $this->getCfg('fetchify_global', 'advanced/search_elem_id'),

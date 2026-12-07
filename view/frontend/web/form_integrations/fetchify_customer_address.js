@@ -106,16 +106,7 @@ function cc_m2_c2a() {
 				if (line_4) line_4.value = '';
 
 				// County value is cleared on country change, so we need to set it after that happens
-				var county;
-				if (c2a.activeCountry === 'gbr' && !c2a_config.autocomplete.advanced.fill_uk_counties) {
-					county = { code: '', name: '', preferred: '' };
-				} else {
-					county = {
-						preferred: address.province,
-						code: address.province_code,
-						name: address.province_name
-					};
-				}
+				var county = county_value_or_empty(c2a, c2a_config, null, address);
 
 				// Hyva removes/creates the county list element depending on the country (whereas regular Magento only hides/shows it)
 				var county_list = (window.hyva) ? elements.search.closest('form').querySelector('[name="region_id"]') : elements.county.list;
@@ -272,8 +263,8 @@ function activate_cc_m2_uk() {
 			// respect the form's two-column layout
 			cc_customer_address.sort = function() {
 				var elems = this.cfg.dom;
-				var country = parents(elems.country, this.cfg.sort_fields.parent).at(-1);
-				var line_1 = parents(elems.address_1, this.cfg.sort_fields.parent).at(-1);
+				var country = cc_parents(elems.country, this.cfg.sort_fields.parent).at(-1);
+				var line_1 = cc_parents(elems.address_1, this.cfg.sort_fields.parent).at(-1);
 				line_1.before(country);
 
 				var searchContainer = this.search_object;
@@ -289,7 +280,7 @@ function activate_cc_m2_uk() {
 					tagElement = ['company', 'address_1', 'address_2', 'address_3', 'address_4', 'town', 'county', 'county_list'];
 					for (var i = 0; i < tagElement.length; i++) {
 						if (elems[tagElement[i]]) {
-							parents(elems[tagElement[i]], this.cfg.sort_fields.parent).at(-1).classList.add('crafty_address_field');
+							cc_parents(elems[tagElement[i]], this.cfg.sort_fields.parent).at(-1).classList.add('crafty_address_field');
 						}
 					}
 				}

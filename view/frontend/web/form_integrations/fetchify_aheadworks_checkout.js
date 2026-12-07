@@ -113,6 +113,7 @@ function cc_m2_c2a() {
 		}
 	});
 }
+
 window.cc_holder = null;
 
 function cc_hide_fields(dom, action) {
@@ -260,16 +261,7 @@ function cc_init() {
 
 				if (typeof elements.country != 'undefined') { elements.country.dispatchEvent(new Event('change')); }
 
-				var county;
-				if (c2a.activeCountry === 'gbr' && !c2a_config.autocomplete.advanced.fill_uk_counties) {
-					county = { code: '', name: '', preferred: '' };
-				} else {
-					county = {
-						preferred: address.province,
-						code: address.province_code,
-						name: address.province_name
-					};
-				}
+				var county = county_value_or_empty(c2a, c2a_config, null, address);
 
 				if (elements.county.list.length == 1) {
 					c2a.setCounty(elements.county.list[0], county);

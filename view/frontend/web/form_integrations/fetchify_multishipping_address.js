@@ -223,8 +223,8 @@ function activate_cc_m2_uk() {
 				// respect the form's two-column layout
 				cc_generic.sort = function() {
 					var elems = this.cfg.dom;
-					var country = parents(elems.country, this.cfg.sort_fields.parent).at(-1);
-					var line_1 = parents(elems.address_1, this.cfg.sort_fields.parent).at(-1);
+					var country = cc_parents(elems.country, this.cfg.sort_fields.parent).at(-1);
+					var line_1 = cc_parents(elems.address_1, this.cfg.sort_fields.parent).at(-1);
 					var searchContainer = {};
 
 					line_1.before(country);
@@ -241,7 +241,7 @@ function activate_cc_m2_uk() {
 						tagElement = ['company', 'address_1', 'address_2', 'address_3', 'address_4', 'town', 'county', 'county_list'];
 						for (var i = 0; i < tagElement.length; i++) {
 							if (elems[tagElement[i]]) {
-								parents(elems[tagElement[i]], this.cfg.sort_fields.parent).at(-1).classList.add('crafty_address_field');
+								cc_parents(elems[tagElement[i]], this.cfg.sort_fields.parent).at(-1).classList.add('crafty_address_field');
 							}
 						}
 					}
@@ -384,16 +384,7 @@ function cc_init() {
 
 				if (typeof elements.country != 'undefined') { elements.country.dispatchEvent(new Event('change')); }
 
-				var county;
-				if (c2a.activeCountry === 'gbr' && !c2a_config.autocomplete.advanced.fill_uk_counties) {
-					county = { code: '', name: '', preferred: '' };
-				} else {
-					county = {
-						preferred: address.province,
-						code: address.province_code,
-						name: address.province_name
-					};
-				}
+				var county = county_value_or_empty(c2a, c2a_config, null, address);
 
 				if (elements.county.list) {
 					c2a.setCounty(elements.county.list, county);

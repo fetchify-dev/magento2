@@ -1,3 +1,12 @@
+.admin__page-nav._collapsed.fetchify-config-tab .title,
+.admin__page-nav._collapsed._show.fetchify-config-tab .title {
+	background-image: url('fetchify-logo-dark-circle.svg');
+	background-position: 15px center;
+	background-repeat: no-repeat;
+	background-size: 20px auto;
+	padding-left: 5.2rem;
+}
+
 .colour-cube {
 	height: 20px;
 	width: 20px;
