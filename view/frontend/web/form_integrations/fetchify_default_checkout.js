@@ -80,6 +80,14 @@ function cc_m2_c2a() {
 				country:	form.querySelector('[name="country_id"]')
 			};
 
+			['line_1', 'line_2'].forEach(function(line, index) {
+				if (dom[line]) {
+					var autocomplete = (dom[line].getAttribute('autocomplete') || '').trim();
+					var prefix = autocomplete.match(/^(?:section-\S+\s+)?(?:(?:shipping|billing)\s+)?/i)[0];
+					dom[line].setAttribute('autocomplete', prefix + 'address-line' + (index + 1));
+				}
+			});
+
 			window.cc_holder.attach({
 				search:		dom.search,
 				company:	dom.company,
